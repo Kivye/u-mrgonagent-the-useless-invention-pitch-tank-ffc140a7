@@ -16,11 +16,17 @@ LINE = (
 )
 
 
-def main() -> None:
-    text = LINE
+def validate_gate(text: str) -> None:
+    """Enforce the kit's length gate (1-200 chars) and non-blank rule."""
     assert 1 <= len(text) <= 200, f"gate: {len(text)} chars, want 1-200"
     assert text.strip(), "gate: entry must not be only whitespace"
+
+
+def main() -> None:
+    text = LINE
+    validate_gate(text)
     os.makedirs("/output", exist_ok=True)
+    # Single deterministic write: the entry file is the whole deliverable.
     with open("/output/entry.txt", "w", encoding="utf-8") as f:
         f.write(text)
 
